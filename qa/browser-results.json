@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "checks": [
+    "Demo changes never persist into personal records.",
+    "Forms produce USD 60 profit and USD 30/hour: 100 + 5 − 20 − 25.",
+    "Personal entries, shifts and preferences survive a reload.",
+    "Distance unit changes convert existing records.",
+    "Full backup export includes financial records and shifts.",
+    "CSV import validates records and skips reimported IDs.",
+    "Backup restore replaces the workspace only after confirmation.",
+    "A 10% reserve leaves USD 54 from USD 60 profit.",
+    "All five screens render at a 390px phone viewport without horizontal document overflow.",
+    "No browser runtime errors."
+  ],
+  "errors": []
+}

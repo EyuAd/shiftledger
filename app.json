@@ -1,0 +1,30 @@
+{
+  "expo": {
+    "name": "ShiftLedger",
+    "slug": "shiftledger",
+    "version": "1.0.0",
+    "scheme": "shiftledger",
+    "orientation": "default",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.shiftledger.app"
+    },
+    "android": {
+      "package": "com.shiftledger.app",
+      "adaptiveIcon": { "foregroundImage": "./assets/icon.png", "backgroundColor": "#167d65" },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "bundler": "metro", "output": "single", "name": "ShiftLedger",
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-sqlite",
+      "expo-sharing",
+      "expo-secure-store"
+    ]
+  }
+}
