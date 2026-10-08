@@ -2,6 +2,12 @@
 
 A country-neutral finance tracker for individual rideshare and taxi drivers. Expo / React Native / TypeScript targets Android, iOS and a browser preview.
 
+## Download the Android app
+
+Get the signed APK from the [Android preview release](https://github.com/EyuAd/shiftledger/releases/tag/v1.0.0-android-preview.1). Sign in to a GitHub account with access to this private repository, download `ShiftLedger-1.0.0-android.apk` on your phone, open it, and allow installation from that browser or file manager when Android asks. It supports ARM64 phones on Android 7 or later.
+
+The installed app runs independently and saves records offline. Cloud backup is not configured in this preview. On 8 October 2026, the signed APK passed installation, onboarding, earnings and expense entry, and saved-data recovery after a cold restart in an Android 14 emulator with airplane mode enabled. Physical-phone testing remains.
+
 ## Run
 
 Use Node 24 LTS (or Node 22.13+). From this folder:
