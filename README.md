@@ -73,6 +73,29 @@ Tests cover money precision, fees/tips, losses/reserves, dates and periods, impo
 
 ## Store builds
 
+### Installable Android APK
+
+On Windows with Node 24, a JDK 17+ and Android Studio's SDK installed:
+
+```powershell
+npm ci
+npm run build:android:local
+# Override a JDK location if JAVA_HOME is not configured:
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build-android.ps1 -JavaDirectory 'C:\Program Files\Android\Android Studio\jbr'
+```
+
+The script generates native code through Expo, builds a release APK with its JavaScript/assets bundled, signs it with a private local key, and writes `releases/ShiftLedger-1.0.0-android.apk` plus a SHA-256 checksum. This build runs independently of Metro, Expo Go, and the browser preview. It supports ARM64 phones and x86_64 emulators on Android 7+; pass `-Architectures 'armeabi-v7a,arm64-v8a,x86_64'` to include older 32-bit phones.
+
+Copy the APK to an Android phone, open it, and allow installation from the file manager/browser when Android asks. Start with your own empty ledger or explore the separate demo. Local earnings, costs, shifts, reports, CSV and backups work without a cloud account. Cloud backup is available only when the Supabase environment is configured during the build.
+
+**Back up the `.signing` directory privately.** It contains the unique keystore and its password, and is excluded from Git and EAS uploads. Keep the same key for every future APK update. Never upload this directory to GitHub or distribute it with the APK. Increase `android.versionCode` in `app.json` before a subsequent release.
+
+EAS remains the recommended hosted build path: sign in with `npx eas-cli@latest login`, then run `npm run build:android:cloud`. Before switching an existing installation to EAS builds, import its original signing key through `eas credentials` so updates retain access to saved records.
+
+Alternatively, run the **Android APK** workflow manually in GitHub Actions. It compiles an **unsigned** APK without receiving your signing key. Download and extract its artifact, then sign it using `scripts/build-android.ps1 -InputApk <path-to-app-release-unsigned.apk>` (plus `-JavaDirectory` if necessary). Only the signed file in `releases/` is installable. The workflow does not publish a release automatically.
+
+### App stores
+
 Choose identifiers you own in `app.json`, then configure Expo, Apple Developer and Google Play accounts. `eas.json` contains internal Android APK and production profiles.
 
 ```sh

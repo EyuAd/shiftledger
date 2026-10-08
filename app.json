@@ -13,6 +13,7 @@
     },
     "android": {
       "package": "com.shiftledger.app",
+      "versionCode": 1,
       "adaptiveIcon": { "foregroundImage": "./assets/icon.png", "backgroundColor": "#167d65" },
       "predictiveBackGestureEnabled": false
     },
@@ -24,7 +25,8 @@
       "expo-router",
       "expo-sqlite",
       "expo-sharing",
-      "expo-secure-store"
+      "expo-secure-store",
+      "./plugins/with-local-signing.cjs"
     ]
   }
 }

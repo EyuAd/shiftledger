@@ -48,3 +48,11 @@ qa/failure.*
 # generated native folders
 /ios
 /android
+
+# Local Android builds and private signing material
+.signing/
+*.keystore
+*.apk
+*.aab
+releases/
+.native-qa/
