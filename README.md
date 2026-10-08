@@ -100,6 +100,8 @@ EAS remains the recommended hosted build path: sign in with `npx eas-cli@latest 
 
 Alternatively, run the **Android APK** workflow manually in GitHub Actions. It compiles an **unsigned** APK without receiving your signing key. Download and extract its artifact, then sign it using `scripts/build-android.ps1 -InputApk <path-to-app-release-unsigned.apk>` (plus `-JavaDirectory` if necessary). Only the signed file in `releases/` is installable. The workflow does not publish a release automatically.
 
+For unreliable upload connections, `scripts/apk-transfer.py create <unsigned.apk> <signed.apk> signed-apk.patch.json.gz` creates a small patch from the public APK bytes. Upload that patch to an existing release and run **Publish signed Android APK** with the original artifact ID, release tag, and the locally tested APK's SHA-256. It reuses the CI artifact, verifies the reconstructed file matches the tested APK exactly, then publishes it and a checksum. The original artifact must still be available. The private signing key and password remain on your computer.
+
 ### App stores
 
 Choose identifiers you own in `app.json`, then configure Expo, Apple Developer and Google Play accounts. `eas.json` contains internal Android APK and production profiles.

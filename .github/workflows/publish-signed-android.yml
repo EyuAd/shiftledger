@@ -1,0 +1,46 @@
+name: Publish signed Android APK
+
+on:
+  workflow_dispatch:
+    inputs:
+      artifact_id:
+        description: Unsigned APK artifact ID from the Android APK workflow
+        required: true
+        type: string
+      release_tag:
+        description: Existing release containing signed-apk.patch.json.gz
+        required: true
+        type: string
+      apk_sha256:
+        description: SHA-256 of the locally signed and tested APK
+        required: true
+        type: string
+
+permissions:
+  actions: read
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ARTIFACT_ID: ${{ inputs.artifact_id }}
+      RELEASE_TAG: ${{ inputs.release_tag }}
+      APK_SHA256: ${{ inputs.apk_sha256 }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Fetch original build and public signing patch
+        shell: bash
+        run: |
+          [[ "$ARTIFACT_ID" =~ ^[0-9]+$ ]] || exit 1
+          [[ "$APK_SHA256" =~ ^[a-f0-9]{64}$ ]] || exit 1
+          gh api "repos/${GITHUB_REPOSITORY}/actions/artifacts/${ARTIFACT_ID}/zip" > unsigned.zip
+          gh release download "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --pattern signed-apk.patch.json.gz
+      - name: Reconstruct and verify the locally tested APK
+        run: |
+          python3 scripts/apk-transfer.py apply unsigned.zip signed-apk.patch.json.gz ShiftLedger-1.0.0-android.apk --expected-sha256 "$APK_SHA256"
+      - name: Publish verified APK and checksum
+        run: |
+          gh release upload "$RELEASE_TAG" ShiftLedger-1.0.0-android.apk ShiftLedger-1.0.0-android.apk.sha256 --repo "$GITHUB_REPOSITORY"
