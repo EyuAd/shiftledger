@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "checks": [
+    "Full and partial fills",
+    "Automatic fuel expense without duplicate on correction",
+    "Tank earnings assignment",
+    "ETB tank profit and economy",
+    "Reload persistence",
+    "390px layout",
+    "Web GPS fallback",
+    "Manual shift completion",
+    "Miles conversion preserves canonical tank kilometres"
+  ],
+  "errors": []
+}

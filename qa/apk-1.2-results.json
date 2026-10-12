@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "version": "1.2.0",
+  "versionCode": 3,
+  "sha256": "d4bebd75f71ba7b023d158ff02db6a8344da6d24d265f02ac3123bf0bb19585e",
+  "size": 67501140,
+  "checks": [
+    "Package/version",
+    "ARM64 and x86_64",
+    "Background and foreground GPS permissions",
+    "Bundled GPS and tank UI",
+    "16 KiB alignment",
+    "SHA256 sidecar",
+    "Original signing certificate",
+    "RECEIVE_BOOT_COMPLETED permission required by persisted location jobs"
+  ]
+}

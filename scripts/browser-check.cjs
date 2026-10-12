@@ -9,9 +9,9 @@ const record = text => { checks.push(text); console.log(text); };
 async function waitText(page, text) { await page.getByText(text, { exact: true }).first().waitFor(); }
 async function snapshot(page) { return page.evaluate(() => JSON.parse(localStorage.getItem('shiftledger.v1'))); }
 async function earnings(page, amount, fees, tips, note) {
-  await page.getByRole('button', { name: 'Add earnings', exact: true }).click();
+  await page.getByRole('button', { name: 'Add earnings', exact: true }).first().click();
   await page.getByLabel(/Amount \(/).fill(amount); await page.getByLabel('Platform fees (amount)', { exact: true }).fill(fees);
-  await page.getByLabel('Tips (additional to gross earnings)', { exact: true }).fill(tips); await page.getByLabel('Note (optional)', { exact: true }).fill(note);
+  await page.getByLabel('Tips (additional to gross earnings)', { exact: true }).fill(tips); await page.getByRole('button', { name: 'Add a note', exact: true }).click(); await page.getByLabel('Note (optional)', { exact: true }).fill(note);
   await page.getByRole('button', { name: 'Save record', exact: true }).click(); await waitText(page, 'Earnings saved.');
 }
 (async () => {
@@ -24,7 +24,7 @@ async function earnings(page, amount, fees, tips, note) {
     await page.evaluate(() => document.fonts.ready); await page.screenshot({ path: path.join(out, 'desktop-demo.png') });
     await earnings(page, '100', '20', '5', 'QA sample');
     await page.getByRole('button', { name: 'My ledger', exact: true }).click(); await waitText(page, 'My ledger');
-    await page.getByRole('button', { name: /Edit income QA sample/ }).click();
+    await page.getByRole('button', { name: /Edit .*QA sample/ }).click();
     await page.getByLabel('Platform fees (amount)', { exact: true }).fill('999'); await page.getByRole('button', { name: 'Save record', exact: true }).click();
     await waitText(page, 'Platform fees cannot exceed earnings plus tips.');
     await page.getByRole('button', { name: 'Delete record', exact: true }).click(); await page.getByRole('button', { name: 'Delete record', exact: true }).click(); await waitText(page, 'Record deleted.');

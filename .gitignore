@@ -41,6 +41,9 @@ dist-previous/
 qa/test-*.json
 qa/test-*.csv
 qa/failure.*
+qa/next-failure.*
+qa/next-*.csv
+qa/preview-*.log
 
 # typescript
 *.tsbuildinfo

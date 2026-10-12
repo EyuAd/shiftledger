@@ -1,0 +1,76 @@
+{
+  "passed": true,
+  "checks": [
+    "ETB onboarding creates a personal birr ledger and invites the driver to choose a weekly goal.",
+    "ETB earnings, fees, tips and expenses preserve their exact minor units after a reload.",
+    "Currency remains locked with records; an ETB goal shows exact profit, remaining gap and daily pacing through Sunday.",
+    "Repeat opens an editable unsaved draft; cancel changes nothing, and save persists an independent record without changing the original.",
+    "Category, payment and search filters combine correctly; platform filters isolate earnings and CSV export follows the filtered ETB records.",
+    "Onboarding, all five screens, expanded filters and the repeat editor fit a 360px phone viewport without horizontal overflow.",
+    "No browser runtime errors."
+  ],
+  "errors": [],
+  "dimensions": [
+    {
+      "route": "360px onboarding",
+      "viewport": 360,
+      "content": 360,
+      "outside": []
+    },
+    {
+      "route": "360px overview",
+      "viewport": 360,
+      "content": 360,
+      "outside": []
+    },
+    {
+      "route": "360px goal pacing",
+      "viewport": 360,
+      "content": 360,
+      "outside": []
+    },
+    {
+      "route": "360px My ledger",
+      "viewport": 360,
+      "content": 360,
+      "outside": []
+    },
+    {
+      "route": "360px Shift log",
+      "viewport": 360,
+      "content": 360,
+      "outside": []
+    },
+    {
+      "route": "360px Reports",
+      "viewport": 360,
+      "content": 360,
+      "outside": []
+    },
+    {
+      "route": "360px Settings",
+      "viewport": 360,
+      "content": 360,
+      "outside": []
+    },
+    {
+      "route": "360px ledger records",
+      "viewport": 360,
+      "content": 360,
+      "outside": []
+    },
+    {
+      "route": "360px expanded filters",
+      "viewport": 360,
+      "content": 360,
+      "outside": []
+    },
+    {
+      "route": "360px repeat editor",
+      "viewport": 360,
+      "content": 360,
+      "outside": []
+    }
+  ],
+  "accessibilityIssues": []
+}

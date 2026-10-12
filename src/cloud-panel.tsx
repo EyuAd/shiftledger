@@ -4,9 +4,10 @@ import { Session } from '@supabase/supabase-js';
 import { cloud, backupCloud, restoreCloud, watchAuthRefresh } from './cloud';
 import { Ledger } from './domain';
 import { useLedger } from './store';
-import { Button, Card, Choices, Field, Icon, ui } from './ui';
+import { Button, Card, Choices, Field, Icon, useTheme } from './ui';
 import { Dialog } from './forms';
 export function CloudPanel({ onRestore }: { onRestore: (ledger: Ledger) => void }) {
+  const { ui } = useTheme();
   const { ledger, demo, notify } = useLedger(); const [session, setSession] = useState<Session | null>(null); const [mode, setMode] = useState('Sign in'); const [email, setEmail] = useState(''); const [password, setPassword] = useState(''); const [error, setError] = useState(''); const [busy, setBusy] = useState(false); const [confirmBackup, setConfirmBackup] = useState(false);
   useEffect(() => {
     if (!cloud) return;

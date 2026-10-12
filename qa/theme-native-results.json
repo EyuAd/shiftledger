@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "apkSha256": "13671218a64643dd7bffef7fec7a6505ecfeda2239a61f1a3f925c70c833e050",
+  "checks": [
+    "1.3 upgrade retained ETB record",
+    "Dark selection and restart persistence",
+    "Dark entry form saves exact ETB amount",
+    "Light override ignores system dark mode",
+    "System mode responds to Android night changes",
+    "No Java crash"
+  ]
+}

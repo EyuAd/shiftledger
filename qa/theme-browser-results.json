@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "checks": [
+    "System appearance on onboarding",
+    "Saved override survives reload and ignores system changes",
+    "System mode responds live",
+    "Open entry and unsaved preferences survive theme changes",
+    "All five mobile routes without white surfaces or overflow",
+    "ETB earnings, fuel fill and shift save in dark mode",
+    "Desktop dark layout"
+  ],
+  "errors": []
+}

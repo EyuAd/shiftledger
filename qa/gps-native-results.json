@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "apkSha256": "d4bebd75f71ba7b023d158ff02db6a8344da6d24d265f02ac3123bf0bb19585e",
+  "simulatedDistanceBeforePauseKm": 0.55,
+  "simulatedDistanceAfterBackgroundKm": 0.88,
+  "checks": [
+    "1.1 upgrade seed retained",
+    "GPS movement accumulates",
+    "Pause excludes personal movement",
+    "Background distance accumulates",
+    "Restart retains distance",
+    "Finish saves distance",
+    "No Java crash"
+  ],
+  "limitations": [
+    "Simulated Android 14 route, not physical road accuracy or battery testing"
+  ]
+}

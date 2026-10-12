@@ -2,7 +2,8 @@ param(
     [string]$Architectures = 'arm64-v8a,x86_64',
     [string]$AndroidSdk = "$env:LOCALAPPDATA\Android\Sdk",
     [string]$JavaDirectory = $env:JAVA_HOME,
-    [string]$InputApk
+    [string]$InputApk,
+    [switch]$Incremental
 )
 $ErrorActionPreference = 'Stop'
 $projectDirectory = Split-Path -Parent $PSScriptRoot
@@ -42,7 +43,9 @@ try {
         if ($LASTEXITCODE -ne 0) { throw 'Could not generate the Android signing key.' }
     }
     if (-not $InputApk) {
-        & $nodeExecutable node_modules/expo/bin/cli prebuild --platform android --no-install
+        $prebuildArguments = @('node_modules/expo/bin/cli', 'prebuild', '--platform', 'android', '--no-install')
+        if ($Incremental) { $prebuildArguments += '--no-clean' }
+        & $nodeExecutable @prebuildArguments
         if ($LASTEXITCODE -ne 0) { throw 'Native project generation failed.' }
         Push-Location (Join-Path $projectDirectory 'android')
         try {

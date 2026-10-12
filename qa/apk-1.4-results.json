@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "version": "1.4.0",
+  "versionCode": 5,
+  "sha256": "13671218a64643dd7bffef7fec7a6505ecfeda2239a61f1a3f925c70c833e050",
+  "size": 67517524,
+  "checks": [
+    "Package/version",
+    "ARM64 and x86_64",
+    "Background and foreground GPS permissions",
+    "Bundled GPS and tank UI",
+    "16 KiB alignment",
+    "SHA256 sidecar",
+    "Original signing certificate"
+  ]
+}

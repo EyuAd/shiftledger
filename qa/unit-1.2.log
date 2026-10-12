@@ -1,0 +1,38 @@
+✔ decimal money stays exact and rejects malformed amounts (10.1238ms)
+✔ ETB keeps minor units exact in entry amounts, profit and currency formatting (576.3299ms)
+✔ profit accounts for fees, tips, costs, reserves and full shift hours (58.4882ms)
+✔ a loss never creates a negative reserve and zero hours has no hourly rate (1.0014ms)
+✔ periods start on Monday and include month boundaries correctly (1.1735ms)
+✔ invalid dates and fees are rejected (2.3762ms)
+✔ CSV round-trips quoted commas, escaped quotes, multiline notes and minor units (38.4813ms)
+✔ ETB CSV preserves fractional birr and refuses other workspace currencies (36.4826ms)
+✔ CSV guards formulas, malformed files, currency mismatches and incomplete rows (2.889ms)
+✔ reimported IDs are skipped without overwriting existing records (1.3306ms)
+✔ full backups reject invalid settings, broken records and duplicate IDs (3.2657ms)
+✔ ETB backups round-trip records, goals and an active shift without a schema change (7.2108ms)
+✔ demo contains only records through today and leaves a fresh ledger empty (28.3017ms)
+✔ demo efficiency reports have matching shift coverage for every earning day (4.6648ms)
+✔ backups reject incorrect field types before a UI can render them (2.9638ms)
+✔ full-to-full accounts for partial fills, personal driving and ETB profit without double fuel (4.9865ms)
+✔ open tank never invents fuel economy or final profit; same-day tanks stay separate (0.8665ms)
+✔ old backups stay valid and fuel records survive a full JSON roundtrip (1.4427ms)
+✔ fuel validation rejects missing expenses, decreasing odometers, invalid personal km and dangling tank tags (40.8353ms)
+✔ GPS accumulates known travel and rejects noise, duplicates, poor fixes and jumps (60.2427ms)
+✔ GPS gaps and paused segments are not counted as straight-line business travel (0.9144ms)
+✔ stationary GPS fixes keep the signal fresh without accumulating drift (1.3255ms)
+✔ comparison uses matching elapsed weekdays and includes fees, tips and costs (2.3096ms)
+✔ comparison handles Monday and a year boundary without using a full prior week (0.6579ms)
+✔ comparison does not show misleading percentages from a loss or zero base (1.158ms)
+✔ goal pace includes today, rounds up cents and uses operating profit before reserve (1.8276ms)
+✔ goal pace handles a loss, an exceeded goal, no goal and no records (1.0751ms)
+✔ report insights aggregate all costs and payment payouts without counting expenses as payouts (3.4464ms)
+✔ best day ranks actual recorded losses and resolves ties consistently (79.3543ms)
+✔ empty and zero-payout reports have no invalid ratios or invented best days (1.3136ms)
+ℹ tests 30
+ℹ suites 0
+ℹ pass 30
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9628.4468
