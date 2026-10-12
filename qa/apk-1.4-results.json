@@ -2,8 +2,8 @@
   "passed": true,
   "version": "1.4.0",
   "versionCode": 5,
-  "sha256": "13671218a64643dd7bffef7fec7a6505ecfeda2239a61f1a3f925c70c833e050",
-  "size": 67517524,
+  "sha256": "d4a95ac632dee44190cf4d9af10bd77fbd18f399c5d8ba7b748fa53fcd9e41fd",
+  "size": 67194879,
   "checks": [
     "Package/version",
     "ARM64 and x86_64",

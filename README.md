@@ -4,13 +4,17 @@ A country-neutral finance tracker for individual rideshare and taxi drivers. Exp
 
 ## Version 1.4.0 — dark mode
 
+The launcher, adaptive and monochrome Android icons, favicon, and in-app mark now share the editable S-road artwork in `assets/icon.svg`. Light and dark native splash screens replace the old placeholder; the branded ledger-loading and recovery screens use matching colors and the ShiftLedger wordmark. The native splash stays visible until local records have loaded, with no artificial launch delay. Render platform images with `scripts/generate-brand-assets.cjs` using Sharp (or set `SHIFTLEDGER_SHARP` to its module path).
+
 Settings → Appearance offers System, Light and Dark. Changes save immediately, survive restart, and travel with full JSON backups. Older ledgers without the new optional preference follow the device theme. System mode responds to appearance changes while the app is open; explicit choices override the app's appearance without changing the device setting.
 
 The shared palette covers navigation, cards, charts, fuel/GPS panels, bottom sheets, inputs, notices, and errors. Navy profit cards and emerald accents remain recognizable in both themes. Changing themes does not reset an open entry or unsaved driver preferences. Android/iOS support automatic appearance, native status bars follow the resolved theme, and web follows the browser preference.
 
 Validation includes 32 unit tests (including appearance backup compatibility and palette contrast), TypeScript, ESLint, and browser checks for live system changes, persistence, explicit overrides, forms, all five mobile screens, and desktop rendering. Theme screenshots and results are in `qa/`. `scripts/build-android.ps1 -Incremental` applies configuration through Expo's `--no-clean` prebuild option when reusing the existing generated native project.
 
-The signed Android 1.4.0 APK (version code 5) passed an Android 14 emulator upgrade from 1.3 with its ETB record retained, saved-theme persistence after restart, dark-mode earnings entry, a manual Light override, and live System light/dark changes. Package, original signing certificate, ARM64/x86_64 architectures, and 16 KiB alignment checks passed. See `qa/apk-1.4-results.json` and `qa/theme-native-results.json`. APK SHA-256: `13671218a64643dd7bffef7fec7a6505ecfeda2239a61f1a3f925c70c833e050`.
+The final signed Android 1.4.0 APK (version code 5) passed an Android 14 emulator upgrade from 1.3 with its ETB record retained, light/dark cold launches, and visual checks of both native splash screens and the in-app logo. Package, original signing certificate, ARM64/x86_64 architectures, and 16 KiB alignment checks passed. See `qa/apk-1.4-results.json` and `qa/brand-native-results.json`. APK SHA-256: `d4a95ac632dee44190cf4d9af10bd77fbd18f399c5d8ba7b748fa53fcd9e41fd`.
+
+Full native appearance checks passed before the branding update: saved-theme persistence, dark-mode earnings entry, a manual Light override, and live System changes (`qa/theme-native-results.json` records that earlier APK hash). Their final-build rerun was interrupted by emulator System UI instability and UIAutomator exit 137 after the cold-launch checks completed. The final browser theme and branded-loading workflows passed; no physical phone was tested. Six transfer tests and a complete local reconstruction verify the upload patch produces the exact signed APK.
 
 ## Version 1.3.0 — UI refresh
 
@@ -156,7 +160,7 @@ EAS remains the recommended hosted build path: sign in with `npx eas-cli@latest 
 
 Alternatively, run the **Android APK** workflow manually in GitHub Actions. It compiles an **unsigned** APK without receiving your signing key. Download and extract its artifact, then sign it using `scripts/build-android.ps1 -InputApk <path-to-app-release-unsigned.apk>` (plus `-JavaDirectory` if necessary). Only the signed file in `releases/` is installable. The workflow does not publish a release automatically.
 
-For unreliable upload connections, `scripts/apk-transfer.py create <unsigned.apk> <signed.apk> signed-apk.patch.json.gz` creates a small patch from the public APK bytes. Upload that patch to an existing release and run **Publish signed Android APK** with the original artifact ID, release tag, and the locally tested APK's SHA-256. It reuses the CI artifact, verifies the reconstructed file matches the tested APK exactly, then publishes it and a checksum. The original artifact must still be available. The private signing key and password remain on your computer.
+For unreliable upload connections, `scripts/apk-transfer.py create <unsigned.apk> <signed.apk> signed-apk.patch.json.gz` creates a small patch from the public APK bytes. Install `bsdiff4==1.2.6` in your Python environment for the binary-delta fallback used when whole ZIP entries differ. Upload that patch to an existing release and run **Publish signed Android APK** with the original artifact ID, release tag, and the locally tested APK's SHA-256. It reuses the CI artifact, verifies the reconstructed file matches the tested APK exactly, then publishes it and a checksum using the version in `app.json`. Both transfer formats enforce a 32 MiB decoded patch limit and a 150 MiB APK limit. The original artifact must still be available. The private signing key and password remain on your computer.
 
 ### App stores
 

@@ -1,1 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024"><rect width="1024" height="1024" rx="220" fill="#167d65"/><path d="M215 531h151l89-218 124 400 83-182h147" fill="none" stroke="#ffffff" stroke-width="59" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 256 256">
+  <title>ShiftLedger S-road symbol</title>
+  <path fill="#112B3C" d="M217 61c-19 23-51 44-86 48-24 3-35-4-29-15 4-8 22-13 40-18 7-2 5-12-3-10l-34 11c-28 10-25 31 9 42l42 13c44 14 66 33 61 59-6 31-43 46-89 47-42 0-68-2-93 10-7 3-12-2-10-9 10-35 31-51 66-53l38-1c18-1 28-4 29-10 1-7-12-13-27-19l-12-4c-8-3-4-13 4-10l25 10c28 11 39 28 21 45-6 6 1 13 7 8 34-29 16-51-27-66l-43-14C68 113 41 103 39 82c-2-25 29-47 69-48 45-2 71-21 94-36 12-8 23-1 23 12l-1 31c0 8-2 14-7 20Z" transform="translate(6 15) scale(.94)"/>
+  <path fill="#13A77A" d="M108 34c45-2 71-21 94-36 12-8 23-1 23 12l-1 31c0 8-2 14-7 20-26 12-70 10-109-27Z" transform="translate(6 15) scale(.94)"/>
+</svg>

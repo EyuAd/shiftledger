@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "apkSha256": "d4a95ac632dee44190cf4d9af10bd77fbd18f399c5d8ba7b748fa53fcd9e41fd",
+  "checks": [
+    "Light and dark cold launches reached saved ETB ledger",
+    "Light and dark native splash screenshots visually verified",
+    "Packaged adaptive and monochrome launcher resources",
+    "Matching S-road logo in native app header"
+  ],
+  "limitations": [
+    "Full appearance interaction checks passed on the pre-branding 1.4 build. Their final-build rerun was interrupted by emulator System UI instability and UIAutomator exit 137 after cold-launch checks completed."
+  ]
+}

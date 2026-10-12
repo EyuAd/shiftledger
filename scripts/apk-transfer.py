@@ -14,7 +14,7 @@ import zipfile
 from pathlib import Path
 
 MAX_APK_BYTES = 150 * 1024 * 1024
-MAX_PATCH_BYTES = 8 * 1024 * 1024
+MAX_PATCH_BYTES = 32 * 1024 * 1024
 
 
 def digest(data):
@@ -55,8 +55,18 @@ def create_patch(unsigned_path, signed_path, patch_path):
         'operations': operations,
     }
     encoded = json.dumps(manifest, separators=(',', ':')).encode('utf-8')
-    if len(encoded) > MAX_PATCH_BYTES:
-        raise ValueError('APK differs too much for a small transfer patch')
+    if len(encoded) > 8 * 1024 * 1024:
+        # Local native builds can change ZIP payloads while retaining most bytes.
+        # Use a bounded binary delta when whole-entry copying is insufficient.
+        import bsdiff4
+        manifest = {
+            'version': 2, 'unsignedSha256': digest(unsigned),
+            'signedSha256': digest(signed), 'signedSize': len(signed),
+            'delta': base64.b64encode(bsdiff4.diff(unsigned, signed)).decode('ascii'),
+        }
+        encoded = json.dumps(manifest, separators=(',', ':')).encode('utf-8')
+        if len(encoded) > MAX_PATCH_BYTES:
+            raise ValueError('APK differs too much for a small transfer patch')
     patch_path.write_bytes(gzip.compress(encoded, mtime=0))
     print(f'Created {patch_path.name}: {patch_path.stat().st_size} bytes')
     print(f'Signed APK SHA-256: {manifest["signedSha256"]}')
@@ -70,7 +80,7 @@ def apply_patch(artifact_path, patch_path, output_path, expected_sha256):
     if len(encoded) > MAX_PATCH_BYTES:
         raise ValueError('Patch exceeds size limit')
     manifest = json.loads(encoded)
-    if manifest.get('version') != 1 or manifest.get('signedSha256') != expected_sha256:
+    if manifest.get('version') not in (1, 2) or manifest.get('signedSha256') != expected_sha256:
         raise ValueError('Patch does not describe the independently verified APK')
     target_size = manifest.get('signedSize')
     if type(target_size) is not int or not 0 < target_size <= MAX_APK_BYTES:
@@ -82,6 +92,16 @@ def apply_patch(artifact_path, patch_path, output_path, expected_sha256):
         unsigned = archive.read(matches[0])
     if digest(unsigned) != manifest.get('unsignedSha256'):
         raise ValueError('Unsigned artifact does not match the locally signed base')
+    if manifest['version'] == 2:
+        import bsdiff4
+        delta = base64.b64decode(manifest.get('delta', ''), validate=True)
+        if len(delta) < 32 or delta[:8] != b'BSDIFF40' or int.from_bytes(delta[24:32], 'little') != target_size:
+            raise ValueError('Invalid binary delta output size')
+        signed = bsdiff4.patch(unsigned, delta)
+        if len(signed) != target_size or digest(signed) != expected_sha256:
+            raise ValueError('Reconstructed APK does not match the verified original')
+        write_verified(output_path, signed, expected_sha256)
+        return
     operations = manifest.get('operations')
     if not isinstance(operations, list) or len(operations) > 10000:
         raise ValueError('Invalid operation count')
@@ -101,6 +121,10 @@ def apply_patch(artifact_path, patch_path, output_path, expected_sha256):
         signed.extend(piece)
     if len(signed) != target_size or digest(signed) != expected_sha256:
         raise ValueError('Reconstructed APK does not match the verified original')
+    write_verified(output_path, signed, expected_sha256)
+
+
+def write_verified(output_path, signed, expected_sha256):
     output_path.write_bytes(signed)
     output_path.with_suffix(output_path.suffix + '.sha256').write_text(
         f'{expected_sha256}  {output_path.name}\n', encoding='ascii')

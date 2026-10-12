@@ -13,13 +13,21 @@
     },
     "android": {
       "package": "com.shiftledger.app",
-      "permissions": ["android.permission.RECEIVE_BOOT_COMPLETED"],
+      "permissions": [
+        "android.permission.RECEIVE_BOOT_COMPLETED"
+      ],
       "versionCode": 5,
-      "adaptiveIcon": { "foregroundImage": "./assets/icon.png", "backgroundColor": "#167d65" },
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png",
+        "backgroundColor": "#F5F6F2"
+      },
       "predictiveBackGestureEnabled": false
     },
     "web": {
-      "bundler": "metro", "output": "single", "name": "ShiftLedger",
+      "bundler": "metro",
+      "output": "single",
+      "name": "ShiftLedger",
       "favicon": "./assets/favicon.png"
     },
     "plugins": [
@@ -27,8 +35,18 @@
       "expo-sqlite",
       "expo-sharing",
       "expo-secure-store",
-      ["expo-location", { "locationWhenInUsePermission": "Allow ShiftLedger to measure business kilometres during your shift.", "locationAlwaysAndWhenInUsePermission": "Allow ShiftLedger to measure shift distance while using other apps or with the screen locked.", "isIosBackgroundLocationEnabled": true, "isAndroidBackgroundLocationEnabled": true, "isAndroidForegroundServiceEnabled": true }],
-      "./plugins/with-local-signing.cjs"
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Allow ShiftLedger to measure business kilometres during your shift.",
+          "locationAlwaysAndWhenInUsePermission": "Allow ShiftLedger to measure shift distance while using other apps or with the screen locked.",
+          "isIosBackgroundLocationEnabled": true,
+          "isAndroidBackgroundLocationEnabled": true,
+          "isAndroidForegroundServiceEnabled": true
+        }
+      ],
+      "./plugins/with-local-signing.cjs",
+      ["expo-splash-screen", { "image": "./assets/splash-icon.png", "imageWidth": 128, "resizeMode": "contain", "backgroundColor": "#F5F6F2", "dark": { "image": "./assets/splash-icon-dark.png", "backgroundColor": "#0B151E" } }]
     ]
   }
 }

@@ -40,7 +40,11 @@ jobs:
           gh release download "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --pattern signed-apk.patch.json.gz
       - name: Reconstruct and verify the locally tested APK
         run: |
-          python3 scripts/apk-transfer.py apply unsigned.zip signed-apk.patch.json.gz ShiftLedger-1.0.0-android.apk --expected-sha256 "$APK_SHA256"
+          python3 -m venv .patch-venv
+          .patch-venv/bin/pip install bsdiff4==1.2.6
+          APK_NAME=$(python3 -c 'import json,re; v=json.load(open("app.json"))["expo"]["version"]; assert re.fullmatch(r"\d+\.\d+\.\d+",v); print(f"ShiftLedger-{v}-android.apk")')
+          echo "APK_NAME=$APK_NAME" >> "$GITHUB_ENV"
+          .patch-venv/bin/python scripts/apk-transfer.py apply unsigned.zip signed-apk.patch.json.gz "$APK_NAME" --expected-sha256 "$APK_SHA256"
       - name: Publish verified APK and checksum
         run: |
-          gh release upload "$RELEASE_TAG" ShiftLedger-1.0.0-android.apk ShiftLedger-1.0.0-android.apk.sha256 --repo "$GITHUB_REPOSITORY"
+          gh release upload "$RELEASE_TAG" "$APK_NAME" "$APK_NAME.sha256" --repo "$GITHUB_REPOSITORY"

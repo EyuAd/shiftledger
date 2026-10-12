@@ -1,11 +1,12 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Image, Pressable, ScrollView, Text, useWindowDimensions, View } from 'react-native';
+import { Pressable, ScrollView, Text, useWindowDimensions, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { router, usePathname } from 'expo-router';
 import { currencies, currencyNames } from './domain';
 import { useLedger } from './store';
 import { EntryEditor } from './forms';
 import { Button, Choices, Field, Icon, useTheme } from './ui';
+import { BrandMark } from './brand';
 const navigation = [
   { path: '/', label: 'Overview', short: 'Home', icon: 'grid-outline' },
   { path: '/ledger', label: 'My ledger', short: 'Ledger', icon: 'wallet-outline' },
@@ -17,7 +18,7 @@ export function Logo({ small, inverse }: { small?: boolean; inverse?: boolean })
   const { colors, ui } = useTheme();
   return <View style={[ui.row, { gap: small ? 8 : 10 }]}>
     <View style={{ backgroundColor: '#fff', width: small ? 36 : 43, height: small ? 36 : 43, borderRadius: 12, alignItems: 'center', justifyContent: 'center' }}>
-      <Image source={require('../assets/shiftledger-symbol.png')} style={{ width: small ? 33 : 39, height: small ? 33 : 39 }} resizeMode="contain" accessible={false} />
+      <BrandMark size={small ? 33 : 39} />
     </View>
     <Text style={{ color: inverse ? '#fff' : colors.ink, fontSize: small ? 18 : 21, fontWeight: '700', letterSpacing: -0.7 }}>ShiftLedger</Text>
   </View>;

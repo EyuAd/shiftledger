@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "checks": [
+    "Light and dark branded loading under simulated storage latency",
+    "Loading clears when local data is ready",
+    "Branded recovery state preserves unreadable saved data",
+    "390px layout without horizontal overflow",
+    "No browser runtime errors"
+  ]
+}
