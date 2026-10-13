@@ -1,0 +1,23 @@
+{
+  "passed": true,
+  "mode": "seed",
+  "version": "1.4.0",
+  "device": "emulator-5580",
+  "screenPixels": [
+    540,
+    1200
+  ],
+  "apkSha256": "d4a95ac632dee44190cf4d9af10bd77fbd18f399c5d8ba7b748fa53fcd9e41fd",
+  "checks": [
+    "Version 1.4.0 contains the marked ETB 100.00 upgrade record",
+    "No ShiftLedger Java crash during this run"
+  ],
+  "screenshots": [
+    "qa/native-ship-1.4.0-upgrade-seed.png"
+  ],
+  "error": null,
+  "limitations": [
+    "Emulator checks do not establish physical road accuracy, battery use, or manufacturer background restrictions."
+  ],
+  "finishedAt": "2026-10-13T08:33:37.064784+00:00"
+}

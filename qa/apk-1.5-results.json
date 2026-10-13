@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "version": "1.5.0",
+  "versionCode": 6,
+  "sha256": "651e15e985c1efd7181e3ce640930523b6be767782cce92c23c77fa25bea903d",
+  "size": 67244031,
+  "checks": [
+    "Package/version",
+    "ARM64 and x86_64",
+    "Background and foreground GPS permissions",
+    "Bundled GPS and tank UI",
+    "16 KiB alignment",
+    "SHA256 sidecar",
+    "Original signing certificate",
+    "Unneeded overlay/storage permissions absent",
+    "Android automatic backup disabled"
+  ]
+}

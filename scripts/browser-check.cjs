@@ -31,7 +31,7 @@ async function earnings(page, amount, fees, tips, note) {
     await page.reload(); await waitText(page, 'Make it yours'); assert.equal(await snapshot(page), null); record('Demo changes never persist into personal records.');
     await page.getByLabel('Your name', { exact: true }).fill('Test driver'); await page.getByRole('button', { name: 'USD', exact: true }).click(); await page.getByRole('button', { name: 'Create my ledger', exact: true }).click();
     await waitText(page, 'Recent activity'); await earnings(page, '100', '20', '5', 'QA income');
-    await page.getByRole('button', { name: 'Add an expense', exact: true }).click(); await page.getByLabel('Amount (USD)', { exact: true }).fill('25'); await page.getByRole('button', { name: 'Save record', exact: true }).click(); await waitText(page, 'Expense saved.');
+    await page.getByRole('button', { name: 'Add expense', exact: true }).click(); await page.getByLabel('Amount (USD)', { exact: true }).fill('25'); await page.getByRole('button', { name: 'Save record', exact: true }).click(); await waitText(page, 'Expense saved.');
     await page.getByRole('button', { name: 'Shift log', exact: true }).click(); await page.getByRole('button', { name: 'Log past shift', exact: true }).click();
     await page.getByLabel('Working hours', { exact: true }).fill('2'); await page.getByLabel('Business distance (km)', { exact: true }).fill('50'); await page.getByLabel('Completed trips', { exact: true }).fill('4');
     await page.getByRole('button', { name: 'Save shift', exact: true }).click(); await waitText(page, 'Shift saved.');
@@ -49,8 +49,9 @@ async function earnings(page, amount, fees, tips, note) {
     await page.getByRole('button', { name: 'My ledger', exact: true }).click();
     let fileEvent = page.waitForEvent('filechooser'); await page.getByRole('button', { name: 'Import', exact: true }).click(); await (await fileEvent).setFiles(csvPath); await page.getByRole('button', { name: 'Import 1 records', exact: true }).click();
     await waitText(page, '1 records imported. 0 duplicate IDs skipped.');
-    fileEvent = page.waitForEvent('filechooser'); await page.getByRole('button', { name: 'Import', exact: true }).click(); await (await fileEvent).setFiles(csvPath); await page.getByRole('button', { name: 'Import 0 records', exact: true }).click();
-    await waitText(page, '0 records imported. 1 duplicate IDs skipped.'); assert.equal((await snapshot(page)).entries.length, 3); record('CSV import validates records and skips reimported IDs.');
+    fileEvent = page.waitForEvent('filechooser'); await page.getByRole('button', { name: 'Import', exact: true }).click(); await (await fileEvent).setFiles(csvPath); assert.equal(await page.getByRole('button', { name: 'Import 0 records', exact: true }).isDisabled(), true);
+    await waitText(page, '0 new records will be added to your ledger. 1 duplicate IDs will be skipped.');
+    await page.getByRole('button', { name: 'Cancel', exact: true }).click(); assert.equal((await snapshot(page)).entries.length, 3); record('CSV import validates records and skips reimported IDs.');
     await page.getByRole('button', { name: 'Settings', exact: true }).click(); fileEvent = page.waitForEvent('filechooser'); await page.getByRole('button', { name: 'Restore from file', exact: true }).click(); await (await fileEvent).setFiles(backupPath);
     await page.getByRole('button', { name: 'Replace workspace with backup', exact: true }).click(); await waitText(page, 'Backup restored.'); assert.equal((await snapshot(page)).entries.length, 2); record('Backup restore replaces the workspace only after confirmation.');
     await page.getByRole('button', { name: 'Reports', exact: true }).click(); await waitText(page, 'USD 54.00'); record('A 10% reserve leaves USD 54 from USD 60 profit.');

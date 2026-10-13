@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "mode": "gps",
+  "version": "1.5.0",
+  "device": "emulator-5580",
+  "screenPixels": [
+    540,
+    1200
+  ],
+  "apkSha256": "651e15e985c1efd7181e3ce640930523b6be767782cce92c23c77fa25bea903d",
+  "checks": [
+    "Simulated GPS accumulates, excludes paused driving, runs in background, persists, and finishes: 0.17 \u2192 0.26 km",
+    "No ShiftLedger Java crash during this run"
+  ],
+  "screenshots": [
+    "qa/native-ship-1.5.0-gps-background.png"
+  ],
+  "error": null,
+  "resumeHistory": [],
+  "limitations": [
+    "Emulator checks do not establish physical road accuracy, battery use, or manufacturer background restrictions."
+  ],
+  "finishedAt": "2026-10-13T09:00:42.566371+00:00"
+}

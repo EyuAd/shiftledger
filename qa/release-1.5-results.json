@@ -1,0 +1,30 @@
+{
+  "version": "1.5.0",
+  "apkSha256": "651e15e985c1efd7181e3ce640930523b6be767782cce92c23c77fa25bea903d",
+  "automatedTests": {
+    "app": 51,
+    "transfer": 6
+  },
+  "typecheck": "passed",
+  "lint": "passed",
+  "webExport": "passed",
+  "browserWorkflows": [
+    "browser-results.json",
+    "next-browser-results.json",
+    "theme-browser-results.json",
+    "brand-browser-results.json",
+    "fuel-browser-results.json",
+    "fuel-polish-browser-results.json",
+    "ship-dashboard-reports-results.json",
+    "recovery-browser-results.json"
+  ],
+  "nativeVerification": "passed",
+  "nativeResults": "native-ship-1.5.0-verify-results.json",
+  "nativeGpsVerification": "passed",
+  "nativeGpsResults": "native-ship-1.5.0-gps-results.json",
+  "nativeVisualReview": "All five screens reviewed at 1.3 Android font scale; no horizontal clipping or obscured controls.",
+  "limitations": [
+    "Physical-road GPS accuracy, battery use and manufacturer background behavior need physical-phone testing.",
+    "Optional cloud accounts are not configured or exposed in this APK."
+  ]
+}

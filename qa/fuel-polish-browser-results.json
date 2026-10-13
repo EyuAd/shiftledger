@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "viewport": "320 × 740",
+  "appearance": "dark",
+  "checks": [
+    "Empty tank steps",
+    "First fill full-only baseline",
+    "Dirty fuel form preserves input",
+    "Invalid odometer error",
+    "Personal distance validation",
+    "Open/completed tank chooser",
+    "Missing income guidance",
+    "Dark 320px tank and active shift layouts"
+  ],
+  "errors": []
+}

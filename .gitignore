@@ -59,3 +59,8 @@ qa/preview-*.log
 *.aab
 releases/
 .native-qa/
+
+# Local Python verification caches
+__pycache__/
+*.pyc
+qa/native-ship-*-failure.png

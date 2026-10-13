@@ -97,7 +97,8 @@ async function saveEntry(page, kind, values) {
     await waitText(page, 'Your weekly goal');
     const daysRemaining = await page.evaluate(() => 7 - ((new Date().getDay() + 6) % 7));
     await waitText(page, `${formatETB(Math.ceil((500000 - 82022) / daysRemaining))} / day`);
-    await waitText(page, `${formatETB(82022)} profit of ${formatETB(500000)}`);
+    await waitText(page, `${formatETB(82022)} profit`);
+    await waitText(page, `of ${formatETB(500000)}`);
     const progress = page.getByRole('progressbar');
     const progressValue = await progress.getAttribute('aria-valuenow');
     const progressText = (await progress.getAttribute('aria-valuetext'))?.replace(/\s+/g, ' ');

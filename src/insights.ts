@@ -76,6 +76,11 @@ export function periodInsights(ledger: Ledger, period: Period, now = new Date())
   }).filter(payment => payment.recordCount > 0).sort((a, b) => b.payout - a.payout || a.payment.localeCompare(b.payment));
   const totalPayout = summary.gross - summary.fees;
   return {
+    recordCount: entries.length,
+    incomeCount: entries.filter(entry => entry.type === 'income').length,
+    expenseCount: entries.filter(entry => entry.type === 'expense').length,
+    firstDate: entries.reduce<string | null>((first, entry) => first === null || entry.date < first ? entry.date : first, null),
+    averageDailyProfit: days.size ? Math.round(summary.profit / days.size) : null,
     bestDay, recordedDays: days.size, costs: costsWithShares, topCost: costsWithShares[0] ?? null, totalCosts,
     paymentMix: paymentMix.map(payment => ({ ...payment, share: totalPayout > 0 ? payment.payout / totalPayout : 0 })),
     totalPayout,

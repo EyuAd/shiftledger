@@ -90,7 +90,7 @@ export function validateLedger(value: unknown): Ledger {
   for (const f of fills) {
     if (!f || typeof f.id !== 'string' || !/^[A-Za-z0-9_-]{1,128}$/.test(f.id) || !validDate(f.date) || typeof f.full !== 'boolean' || !payments.includes(f.payment as typeof payments[number]) || !Number.isFinite(f.odometerKm) || f.odometerKm < 0 || f.odometerKm > 10000000 || !Number.isFinite(f.litres) || f.litres <= 0 || f.litres > 1000 || !Number.isSafeInteger(f.cost) || f.cost <= 0 || f.cost > 999999999 || !Number.isFinite(f.personalKm) || f.personalKm < 0) throw new Error('Invalid fuel fill.');
     if (!previous && (!f.full || f.personalKm !== 0)) throw new Error('Start with a full tank and zero personal distance.');
-    if (previous && (f.date < previous.date || f.odometerKm <= previous.odometerKm || f.personalKm > f.odometerKm - previous.odometerKm)) throw new Error('Fuel readings must increase in date and distance; personal distance cannot exceed distance driven.');
+    if (previous && (f.date < previous.date || f.odometerKm <= previous.odometerKm || f.personalKm > f.odometerKm - previous.odometerKm + 1e-7)) throw new Error('Fuel readings must increase in date and distance; personal distance cannot exceed distance driven.');
     previous = f;
   }
   const fillById = new Map(fills.map(f => [f.id, f]));

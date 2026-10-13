@@ -5,6 +5,14 @@ import { acceptFix, Tracking } from './distance';
 
 const task = 'shiftledger-distance-v1';
 let database: SQLite.SQLiteDatabase | undefined;
+let lifecycle = Promise.resolve();
+// Permission prompts and native service calls can outlive a screen. Preserve
+// their order so a pending start cannot restart GPS after a pause or demo switch.
+function inOrder<T>(action: () => Promise<T>): Promise<T> {
+  const pending = lifecycle.then(action);
+  lifecycle = pending.then(() => {}, () => {});
+  return pending;
+}
 function db() {
   if (!database) {
     database = SQLite.openDatabaseSync('shiftledger-gps.db');
@@ -27,24 +35,35 @@ TaskManager.defineTask<{ locations: Location.LocationObject[] }>(task, async ({ 
   write(state);
 });
 export async function startTracking(session: string) {
-  if (!await Location.hasServicesEnabledAsync()) throw new Error('Turn on your phone’s location service, then try GPS again.');
-  if (!(await Location.requestForegroundPermissionsAsync()).granted) throw new Error('Location permission was denied. You can still enter distance manually.');
-  if (!(await Location.requestBackgroundPermissionsAsync()).granted) throw new Error('Allow location all the time in Settings to track while using other apps. Manual distance remains available.');
-  const old = readTracking();
-  write({ session, km: old?.session === session ? old.km : 0, running: true, since: Date.now(), gaps: old?.session === session ? old.gaps : 0 });
-  try {
-    await Location.startLocationUpdatesAsync(task, { accuracy: Location.Accuracy.High, distanceInterval: 10, timeInterval: 5000, pausesUpdatesAutomatically: false, activityType: Location.ActivityType.AutomotiveNavigation, showsBackgroundLocationIndicator: true, foregroundService: { notificationTitle: 'ShiftLedger is tracking distance', notificationBody: 'Open your shift to pause GPS or finish.', notificationColor: '#087F60', killServiceOnDestroy: true } });
-  } catch (error) { const state = readTracking(); if (state) write({ ...state, running: false }); throw error; }
+  return inOrder(async () => {
+    const current = readTracking();
+    if (current?.session === session && current.running && await Location.hasStartedLocationUpdatesAsync(task)) return;
+    if (!await Location.hasServicesEnabledAsync()) throw new Error('Turn on your phone’s location service, then try GPS again.');
+    const foreground = await Location.requestForegroundPermissionsAsync();
+    if (!foreground.granted) throw new Error('Location permission was denied. Enable location in your phone’s app settings, or enter distance manually.');
+    if ((foreground.android && foreground.android.accuracy !== 'fine') || foreground.ios?.accuracy === 'reduced') throw new Error('Precise location is needed to measure distance. Enable precise location in your phone’s app settings, or enter distance manually.');
+    if (!(await Location.requestBackgroundPermissionsAsync()).granted) throw new Error('Choose “Allow all the time” in your phone’s location settings to track with the screen locked. You can still enter distance manually.');
+    const old = readTracking();
+    write({ session, km: old?.session === session ? old.km : 0, running: true, since: Date.now(), gaps: old?.session === session ? old.gaps : 0 });
+    try {
+      await Location.startLocationUpdatesAsync(task, { accuracy: Location.Accuracy.High, distanceInterval: 10, timeInterval: 5000, pausesUpdatesAutomatically: false, activityType: Location.ActivityType.AutomotiveNavigation, showsBackgroundLocationIndicator: true, foregroundService: { notificationTitle: 'ShiftLedger is tracking distance', notificationBody: 'Open your shift to pause GPS or finish.', notificationColor: '#087F60', killServiceOnDestroy: true } });
+    } catch (error) { const state = readTracking(); if (state) write({ ...state, running: false }); throw error; }
+  });
 }
-export async function pauseTracking() {
+async function stopService() {
   const state = readTracking();
   if (state) write({ ...state, running: false, last: undefined });
   if (await Location.hasStartedLocationUpdatesAsync(task)) await Location.stopLocationUpdatesAsync(task);
   return readTracking();
 }
+export async function pauseTracking() { return inOrder(stopService); }
 export async function trackingStatus() {
-  const state = readTracking();
-  if (state?.running && !await Location.hasStartedLocationUpdatesAsync(task)) { write({ ...state, running: false, last: undefined, error: 'GPS stopped. Resume tracking and check your distance.' }); }
-  return readTracking();
+  return inOrder(async () => {
+    const started = await Location.hasStartedLocationUpdatesAsync(task);
+    // Read after the native call: a background fix may have arrived while waiting.
+    const state = readTracking();
+    if (state?.running && !started) write({ ...state, running: false, last: undefined, error: 'GPS stopped. Resume tracking and check your distance against your odometer.' });
+    return readTracking();
+  });
 }
-export async function clearTracking() { await pauseTracking(); db().runSync('DELETE FROM tracking'); }
+export async function clearTracking() { return inOrder(async () => { await stopService(); db().runSync('DELETE FROM tracking'); }); }

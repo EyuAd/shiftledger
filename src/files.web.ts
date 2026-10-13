@@ -1,3 +1,4 @@
+import { MAX_IMPORT_BYTES, validateImportText } from './file-limits';
 export async function saveFile(name: string, contents: string, mime: string) {
   const url = URL.createObjectURL(new Blob([contents], { type: mime }));
   const a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
@@ -9,8 +10,8 @@ export function pickFile(): Promise<string | null> {
     input.addEventListener('cancel', () => resolve(null), { once: true });
     input.onchange = async () => {
       const file = input.files?.[0]; if (!file) { resolve(null); return; }
-      if (file.size > 20000000) { reject(new Error('Please select a file smaller than 20 MB.')); return; }
-      try { resolve(await file.text()); } catch (e) { reject(e); }
+      if (file.size > MAX_IMPORT_BYTES) { reject(new Error('Please select a file smaller than 20 MB.')); return; }
+      try { resolve(validateImportText(await file.text())); } catch (e) { reject(e); }
     }; input.click();
   });
 }

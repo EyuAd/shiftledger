@@ -14,7 +14,7 @@ const makeStyles = (colors: Palette) => StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   between: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: 12 },
   wrap: { flexDirection: 'row', flexWrap: 'wrap', gap: 12 },
-  card: { backgroundColor: colors.surface, borderRadius: 26, padding: 22, gap: 16, minWidth: 0 },
+  card: { backgroundColor: colors.surface, borderRadius: 26, padding: 22, gap: 16, minWidth: 0, borderWidth: 1, borderColor: colors.border },
   field: { borderWidth: 1, borderColor: colors.border, borderRadius: 12, paddingHorizontal: 14, paddingVertical: 13, fontSize: 15, color: colors.ink, backgroundColor: colors.surface, minHeight: 48 },
   divider: { height: 1, backgroundColor: colors.border },
   error: { color: colors.red, fontSize: 14, lineHeight: 21, backgroundColor: colors.errorBg, padding: 12, borderRadius: 10 },

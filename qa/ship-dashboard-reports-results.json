@@ -1,0 +1,25 @@
+{
+  "passed": true,
+  "checks": [
+    "Overview at 320px dark",
+    "Reports at 320px dark",
+    "Profit breakdown at 320px dark",
+    "The value of your time at 320px dark",
+    "Your payouts at 320px dark",
+    "Overview at 390px light",
+    "Reports at 390px light",
+    "Profit breakdown at 390px light",
+    "The value of your time at 390px light",
+    "Your payouts at 390px light",
+    "Report CSV is named for selected period and export is hidden on Fuel tab",
+    "Overview at 1440px dark",
+    "Reports at 1440px dark",
+    "Profit breakdown at 1440px dark",
+    "The value of your time at 1440px dark",
+    "Your payouts at 1440px dark",
+    "empty report at 320px",
+    "shift-only report at 320px",
+    "loss report at 320px"
+  ],
+  "errors": []
+}

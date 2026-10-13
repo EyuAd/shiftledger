@@ -4,8 +4,12 @@ on:
   workflow_dispatch:
     inputs:
       artifact_id:
-        description: Unsigned APK artifact ID from the Android APK workflow
-        required: true
+        description: Unsigned APK artifact ID (leave blank when using base_release_tag)
+        required: false
+        type: string
+      base_release_tag:
+        description: Previous release APK to use as the base, for example v1.4.0
+        required: false
         type: string
       release_tag:
         description: Existing release containing signed-apk.patch.json.gz
@@ -27,6 +31,7 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       ARTIFACT_ID: ${{ inputs.artifact_id }}
+      BASE_RELEASE_TAG: ${{ inputs.base_release_tag }}
       RELEASE_TAG: ${{ inputs.release_tag }}
       APK_SHA256: ${{ inputs.apk_sha256 }}
     steps:
@@ -34,9 +39,15 @@ jobs:
       - name: Fetch original build and public signing patch
         shell: bash
         run: |
-          [[ "$ARTIFACT_ID" =~ ^[0-9]+$ ]] || exit 1
           [[ "$APK_SHA256" =~ ^[a-f0-9]{64}$ ]] || exit 1
-          gh api "repos/${GITHUB_REPOSITORY}/actions/artifacts/${ARTIFACT_ID}/zip" > unsigned.zip
+          if [[ -n "$BASE_RELEASE_TAG" ]]; then
+            [[ -z "$ARTIFACT_ID" && "$BASE_RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || exit 1
+            gh release download "$BASE_RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --pattern "ShiftLedger-${BASE_RELEASE_TAG#v}-android.apk" --output base.apk
+            python3 -c 'import zipfile; z=zipfile.ZipFile("unsigned.zip","w",compression=zipfile.ZIP_STORED); z.write("base.apk","app-release-unsigned.apk"); z.close()'
+          else
+            [[ "$ARTIFACT_ID" =~ ^[0-9]+$ ]] || exit 1
+            gh api "repos/${GITHUB_REPOSITORY}/actions/artifacts/${ARTIFACT_ID}/zip" > unsigned.zip
+          fi
           gh release download "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --pattern signed-apk.patch.json.gz
       - name: Reconstruct and verify the locally tested APK
         run: |

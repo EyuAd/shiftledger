@@ -2,6 +2,24 @@
 
 A country-neutral finance tracker for individual rideshare and taxi drivers. Expo / React Native / TypeScript targets Android, iOS and a browser preview.
 
+## Version 1.5.0 — daily tracking, refined
+
+- Polished every main screen in light and dark mode: clearer profit hierarchy, exact cents, responsive cards, readable small-phone reports, and an active-shift shortcut throughout the app.
+- Earnings forms preview take-home amounts, offer Today/Yesterday date shortcuts, preserve dirty drafts on close, and prevent dismissal while saving. Record, shift and fuel histories load in bounded groups.
+- Fuel reports explain full-to-full measurement, distinguish open/completed tanks, and flag unassigned records. GPS handles precise-location requirements, permission/start/pause races, signal loss and stationary jumps more clearly.
+- Storage retries transient startup failures. If saved data cannot open, the startup screen can validate a full backup, show its contents, and recover only after explicit confirmation. Failed saves and cancelled recovery preserve existing data.
+- CSV imports now round-trip large app exports and formula-safe text correctly, with byte and parser limits. Browser tabs refuse to overwrite records saved by another tab.
+- Settings includes a driver guide and a factual privacy/data explanation. Unconfigured cloud controls are hidden. Android automatic backup is disabled; use full file backups. Unneeded overlay and broad storage permissions are removed.
+- Backward-compatible ledger format, existing signing key, Android version code 6. No new dependencies or backend account required.
+
+The APK targets personal offline use. Export a full backup before updating and install over the existing app. Physical-road GPS accuracy, manufacturer battery behavior and long-duration device testing still require a real phone. Optional cloud account functionality is not configured in this build.
+
+Validation: 51 app tests, six APK-transfer tests, TypeScript, ESLint, web export, and eight browser workflow suites passed. Browser coverage includes 320px and 390px phones, desktop layouts, light/dark themes, entry/edit/repeat, full-tank calculations, exact ETB amounts, startup backup recovery, failed saves and stale-tab protection. The signed APK passed package, original signing certificate, permissions, architectures, checksum and 16 KiB alignment checks. See `qa/release-1.5-results.json` and `qa/apk-1.5-results.json`.
+
+The exact signed APK passed Android 14 emulator checks for a 1.4.0 upgrade retaining its ETB record, offline exact-amount persistence, System/Light/Dark appearance, unsaved-draft protection, manual shift completion and restart persistence, and the Repeat action. All five screens were visually reviewed at 130% text size. See `qa/native-ship-1.5.0-verify-results.json`, which also records a corrected test-input targeting issue and the resumed checks. APK SHA-256: `651e15e985c1efd7181e3ce640930523b6be767782cce92c23c77fa25bea903d`.
+
+Simulated GPS checks passed foreground distance, exclusion of paused driving, background accumulation (0.17 to 0.26 km), cold-restart retention, final shift save and no Java crash. The test settles the emulator's starting position before introducing realistic short movements; sudden simulated coordinate jumps are correctly rejected. See `qa/native-ship-1.5.0-gps-results.json`. This does not establish physical-road accuracy or battery behavior.
+
 ## Version 1.4.0 — dark mode
 
 The launcher, adaptive and monochrome Android icons, favicon, and in-app mark now share the editable S-road artwork in `assets/icon.svg`. Light and dark native splash screens replace the old placeholder; the branded ledger-loading and recovery screens use matching colors and the ShiftLedger wordmark. The native splash stays visible until local records have loaded, with no artificial launch delay. Render platform images with `scripts/generate-brand-assets.cjs` using Sharp (or set `SHIFTLEDGER_SHARP` to its module path).
@@ -58,7 +76,7 @@ Validation for this update: typecheck, lint, 23 calculation/data tests, both bro
 
 ## Download the Android app
 
-Download the APK and SHA-256 checksum from the [ShiftLedger 1.4.0 release](https://github.com/EyuAd/shiftledger/releases/tag/v1.4.0). The same files are available locally in `releases/` as `ShiftLedger-1.4.0-android.apk` and `ShiftLedger-1.4.0-android.apk.sha256`. Copy the APK to your phone, open it, and allow installation from the browser or file manager when Android asks. This build supports ARM64 phones and x86_64 emulators on Android 7 or later. Its package ID and signing key match 1.0.0, enabling installation as an update; install over the existing app without uninstalling to retain local records.
+Download the APK and SHA-256 checksum from the [ShiftLedger 1.5.0 release](https://github.com/EyuAd/shiftledger/releases/tag/v1.5.0). The same files are available locally in `releases/` as `ShiftLedger-1.5.0-android.apk` and `ShiftLedger-1.5.0-android.apk.sha256`. Copy the APK to your phone, open it, and allow installation from the browser or file manager when Android asks. This build supports ARM64 phones and x86_64 emulators on Android 7 or later. Its package ID and signing key match 1.0.0, enabling installation as an update; install over the existing app without uninstalling to retain local records.
 
 Downloads require a GitHub account with access to this private repository. The [original preview release (1.0.0)](https://github.com/EyuAd/shiftledger/releases/tag/v1.0.0-android-preview.1) remains available for reference.
 
@@ -107,7 +125,7 @@ Payment methods are bookkeeping labels, not payment processing or linked bank ac
 
 RLS enforces `auth.uid() = user_id`. Auth sessions use chunked SecureStore on native devices and localStorage in the browser preview. Native financial data currently uses ordinary SQLite, not SQLCipher. Backups replace the account's previous snapshot after confirmation; restores validate before replacing local records. Sign-in does not upload records automatically. This is a personal device workspace; sign-out leaves local records accessible.
 
-Cloud resources/credentials are not provisioned. Live authentication, backups and RLS need integration testing against your project before release. Password recovery, account deletion, app locking, retention and server-side payload limits remain release work.
+Cloud controls are hidden when this build has no backend configuration. Cloud resources/credentials are not provisioned. Live authentication, backups and RLS need integration testing against your project before release. Password recovery, account deletion, app locking, retention and server-side payload limits remain work before enabling cloud accounts in a distributed build.
 
 ## CSV format
 
@@ -150,7 +168,7 @@ npm run build:android:local
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build-android.ps1 -JavaDirectory 'C:\Java\jdk-17'
 ```
 
-The script generates native code through Expo, builds a release APK with its JavaScript/assets bundled, signs it with a private local key, and writes `releases/ShiftLedger-1.4.0-android.apk` plus a SHA-256 checksum. This build runs independently of Metro, Expo Go, and the browser preview. It supports ARM64 phones and x86_64 emulators on Android 7+; pass `-Architectures 'armeabi-v7a,arm64-v8a,x86_64'` to include older 32-bit phones.
+The script generates native code through Expo, builds a release APK with its JavaScript/assets bundled, signs it with a private local key, and writes `releases/ShiftLedger-1.5.0-android.apk` plus a SHA-256 checksum. This build runs independently of Metro, Expo Go, and the browser preview. It supports ARM64 phones and x86_64 emulators on Android 7+; pass `-Architectures 'armeabi-v7a,arm64-v8a,x86_64'` to include older 32-bit phones.
 
 Copy the APK to an Android phone, open it, and allow installation from the file manager/browser when Android asks. Start with your own empty ledger or explore the separate demo. Local earnings, costs, shifts, reports, CSV and backups work without a cloud account. Cloud backup is available only when the Supabase environment is configured during the build.
 
@@ -160,7 +178,7 @@ EAS remains the recommended hosted build path: sign in with `npx eas-cli@latest 
 
 Alternatively, run the **Android APK** workflow manually in GitHub Actions. It compiles an **unsigned** APK without receiving your signing key. Download and extract its artifact, then sign it using `scripts/build-android.ps1 -InputApk <path-to-app-release-unsigned.apk>` (plus `-JavaDirectory` if necessary). Only the signed file in `releases/` is installable. The workflow does not publish a release automatically.
 
-For unreliable upload connections, `scripts/apk-transfer.py create <unsigned.apk> <signed.apk> signed-apk.patch.json.gz` creates a small patch from the public APK bytes. Install `bsdiff4==1.2.6` in your Python environment for the binary-delta fallback used when whole ZIP entries differ. Upload that patch to an existing release and run **Publish signed Android APK** with the original artifact ID, release tag, and the locally tested APK's SHA-256. It reuses the CI artifact, verifies the reconstructed file matches the tested APK exactly, then publishes it and a checksum using the version in `app.json`. Both transfer formats enforce a 32 MiB decoded patch limit and a 150 MiB APK limit. The original artifact must still be available. The private signing key and password remain on your computer.
+For unreliable upload connections, `scripts/apk-transfer.py create <unsigned.apk> <signed.apk> signed-apk.patch.json.gz` creates a small patch from the public APK bytes. Install `bsdiff4==1.2.6` in your Python environment for the binary-delta fallback used when whole ZIP entries differ. Upload that patch to an existing release and run **Publish signed Android APK** with the original artifact ID, release tag, and the locally tested APK's SHA-256. It reuses the CI artifact, verifies the reconstructed file matches the tested APK exactly, then publishes it and a checksum using the version in `app.json`. Both transfer formats enforce a 32 MiB decoded patch limit and a 150 MiB APK limit. The original artifact must still be available. Alternatively, create the patch against an earlier signed release APK and pass `base_release_tag` instead of `artifact_id`; the workflow downloads that release as its verified base, avoiding artifact-expiry dependencies. The private signing key and password remain on your computer.
 
 ### App stores
 

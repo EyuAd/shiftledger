@@ -2,7 +2,7 @@
   "expo": {
     "name": "ShiftLedger",
     "slug": "shiftledger",
-    "version": "1.4.0",
+    "version": "1.5.0",
     "scheme": "shiftledger",
     "orientation": "default",
     "icon": "./assets/icon.png",
@@ -16,13 +16,19 @@
       "permissions": [
         "android.permission.RECEIVE_BOOT_COMPLETED"
       ],
-      "versionCode": 5,
+      "versionCode": 6,
       "adaptiveIcon": {
         "foregroundImage": "./assets/android-icon-foreground.png",
         "monochromeImage": "./assets/android-icon-monochrome.png",
         "backgroundColor": "#F5F6F2"
       },
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "allowBackup": false,
+      "blockedPermissions": [
+        "android.permission.SYSTEM_ALERT_WINDOW",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE"
+      ]
     },
     "web": {
       "bundler": "metro",
@@ -46,7 +52,19 @@
         }
       ],
       "./plugins/with-local-signing.cjs",
-      ["expo-splash-screen", { "image": "./assets/splash-icon.png", "imageWidth": 128, "resizeMode": "contain", "backgroundColor": "#F5F6F2", "dark": { "image": "./assets/splash-icon-dark.png", "backgroundColor": "#0B151E" } }]
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 128,
+          "resizeMode": "contain",
+          "backgroundColor": "#F5F6F2",
+          "dark": {
+            "image": "./assets/splash-icon-dark.png",
+            "backgroundColor": "#0B151E"
+          }
+        }
+      ]
     ]
   }
 }

@@ -128,3 +128,32 @@ test('empty and zero-payout reports have no invalid ratios or invented best days
   assert.equal(result.paymentMix[0].share, 0);
   assert.equal(result.topCost.share, 1);
 });
+
+test('report coverage and daily average use actual recorded days and exclude future records', () => {
+  const ledger = emptyLedger();
+  ledger.entries = [
+    income('one', '2026-10-05', 10000, { tips: 500, fees: 1000 }),
+    expense('cost-one', '2026-10-05', 2000),
+    expense('cost-two', '2026-10-07', 1000),
+    income('future', '2026-10-09', 90000),
+    income('old', '2026-09-30', 4000),
+  ];
+  const result = periodInsights(ledger, 'week', now);
+  assert.equal(result.recordCount, 3);
+  assert.equal(result.incomeCount, 1);
+  assert.equal(result.expenseCount, 2);
+  assert.equal(result.firstDate, '2026-10-05');
+  assert.equal(result.recordedDays, 2);
+  assert.equal(result.averageDailyProfit, 3250);
+  assert.equal(periodInsights(ledger, 'all', now).firstDate, '2026-09-30');
+});
+
+test('report daily average keeps cents and represents empty periods without invented zeroes', () => {
+  const ledger = emptyLedger();
+  const empty = periodInsights(ledger, 'week', now);
+  assert.equal(empty.firstDate, null);
+  assert.equal(empty.averageDailyProfit, null);
+  assert.equal(empty.recordCount, 0);
+  ledger.entries = [expense('small-loss', '2026-10-05', 25)];
+  assert.equal(periodInsights(ledger, 'week', now).averageDailyProfit, -25);
+});

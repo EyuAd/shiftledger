@@ -1,0 +1,52 @@
+{
+  "passed": true,
+  "mode": "verify",
+  "version": "1.5.0",
+  "device": "emulator-5580",
+  "screenPixels": [
+    540,
+    1200
+  ],
+  "apkSha256": "651e15e985c1efd7181e3ce640930523b6be767782cce92c23c77fa25bea903d",
+  "checks": [
+    "Upgrade retained the exact ETB 100.00 record from 1.4.0",
+    "Dark appearance persists after a cold restart",
+    "ETB 125.75 saves exactly and survives restart with airplane mode on and Wi-Fi/mobile data disabled",
+    "Discard confirmation preserves input on Keep editing and does not save a discarded draft",
+    "Light override and System appearance respond correctly to Android night mode",
+    "Manual shift starts, appears in the global banner, and saves 1.5 hours / 42.5 km / 3 trips",
+    "Saved shift survives a cold restart",
+    "Actions \u2192 Repeat opens a prefilled earnings form from a physical center tap without saving a duplicate",
+    "All five screens open at 1.3 font scale; screenshots captured for clipping review and original scale restored",
+    "No ShiftLedger Java crash during this run"
+  ],
+  "screenshots": [
+    "qa/native-ship-1.5.0-dark-settings.png",
+    "qa/native-ship-1.5.0-offline-exact-earnings.png",
+    "qa/native-ship-1.5.0-light-settings.png",
+    "qa/native-ship-1.5.0-manual-active.png",
+    "qa/native-ship-1.5.0-verify-failure.png",
+    "qa/native-ship-1.5.0-manual-saved.png",
+    "qa/native-ship-1.5.0-dark-overview.png",
+    "qa/native-ship-1.5.0-repeat-menu.png",
+    "qa/native-ship-1.5.0-repeat-center-open.png",
+    "qa/native-ship-1.5.0-font130-overview.png",
+    "qa/native-ship-1.5.0-font130-ledger.png",
+    "qa/native-ship-1.5.0-font130-shifts.png",
+    "qa/native-ship-1.5.0-font130-reports.png",
+    "qa/native-ship-1.5.0-font130-settings.png"
+  ],
+  "error": null,
+  "resumeHistory": [
+    {
+      "stage": "manual",
+      "previousFinishedAt": "2026-10-13T08:43:58.439365+00:00",
+      "previousError": "AssertionError: Note (optional): expected 'NativeManualShift', got 'Note (optional)'",
+      "apkSha256": "651e15e985c1efd7181e3ce640930523b6be767782cce92c23c77fa25bea903d"
+    }
+  ],
+  "limitations": [
+    "Emulator checks do not establish physical road accuracy, battery use, or manufacturer background restrictions."
+  ],
+  "finishedAt": "2026-10-13T08:52:24.942263+00:00"
+}

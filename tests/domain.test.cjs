@@ -76,6 +76,23 @@ test('invalid dates and fees are rejected', () => {
 test('CSV round-trips quoted commas, escaped quotes, multiline notes and minor units', () => {
   assert.deepEqual(importCSV(exportCSV([income, expense], 'KES'), 'KES', () => 'unused'), [income, expense]);
 });
+
+test('CSV round-trips formula-safe notes, leading apostrophes, whitespace and hyphenated IDs', () => {
+  const notes = ["'=already quoted", "''two quotes", "'ordinary apostrophe", '\n=SUM(1,2)', '\t+SUM(1,2)', '  =SUM(1,2)', '-night shift', '@airport', '   keep this space'];
+  const entries = notes.map((note, i) => ({ ...income, id: `-trip-${i}`, note }));
+  const csv = exportCSV(entries, 'ETB');
+  assert.deepEqual(importCSV(csv, 'ETB', () => 'unused'), entries);
+  for (const row of parseCSV(csv).slice(1)) assert.ok(row[9].startsWith("'"));
+});
+
+test('CSV can reimport the app’s own exports above the former 2 MB and 10,000 record limits', () => {
+  const entries = Array.from({ length: 10001 }, (_, i) => ({ ...income, id: `history-${i}`, note: 'A'.repeat(220) }));
+  const csv = exportCSV(entries, 'ETB');
+  assert.ok(csv.length > 2000000);
+  const restored = importCSV(csv, 'ETB', () => 'unused');
+  assert.equal(restored.length, entries.length);
+  assert.deepEqual(restored.at(-1), entries.at(-1));
+});
 test('ETB CSV preserves fractional birr and refuses other workspace currencies', () => {
   const entries = [
     { ...income, amount: parseMoney('3456.78'), fees: parseMoney('24.65'), tips: parseMoney('0.29'), note: 'Addis Ababa, airport' },
@@ -94,6 +111,12 @@ test('CSV guards formulas, malformed files, currency mismatches and incomplete r
   assert.throws(() => importCSV(csv, 'USD', () => 'new'), /Currency must be USD/);
   assert.throws(() => parseCSV('a,"unclosed')); assert.throws(() => parseCSV('"a"oops,b'));
   assert.throws(() => importCSV('type,date\nincome,2026-10-07', 'KES', () => 'new'), /Missing column/);
+});
+
+test('CSV parsing bounds malformed columns, cells and row counts before allocating an entire import', () => {
+  assert.throws(() => parseCSV(','.repeat(101)), /too many columns/);
+  assert.throws(() => parseCSV('"' + 'x'.repeat(10002) + '"'), /field is too long/);
+  assert.throws(() => parseCSV('row\n'.repeat(50002)), /50,000 records/);
 });
 test('reimported IDs are skipped without overwriting existing records', () => {
   const result = mergeEntries([income], [{ ...income, amount: 99900 }, expense, expense]);

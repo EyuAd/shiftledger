@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "checks": [
+    "Startup retry preserves and reopens stored ETB records",
+    "Failed save keeps the draft and prior data; retry succeeds",
+    "Stale browser tab cannot overwrite newer records",
+    "Invalid recovery backup preserves unreadable data",
+    "Review and cancel recovery preserve original data",
+    "Confirmed backup recovery persists after restart"
+  ],
+  "errors": []
+}
